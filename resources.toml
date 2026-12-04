@@ -10,12 +10,9 @@ enabled = true
 name = "homelab"
 [stack.config]
 server = "TrueNAS"
-auto_update = true
 repo = "bhaaksema/homelab"
 file_paths = [
-  "tailscale/compose.yaml",
   "traefik/compose.yaml",
-  "jellyfin/compose.yaml",
   "servarr/compose.yaml",
   "filebrowser/compose.yaml",
   "openspeedtest/compose.yaml",
@@ -24,8 +21,29 @@ extra_args = ["--remove-orphans"]
 environment = """
 CF_DNS_API_TOKEN = [[CF_API_TOKEN]]
 DOMAIN = [[DOMAIN]]
-TS_AUTHKEY = [[TS_AUTHKEY]]
 """
+
+##
+
+[[stack]]
+name = "jellyfin"
+[stack.config]
+server = "TrueNAS"
+repo = "bhaaksema/homelab"
+file_paths = ["jellyfin/compose.yaml"]
+extra_args = ["--remove-orphans"]
+environment = "DOMAIN = [[DOMAIN]]"
+
+##
+
+[[stack]]
+name = "tailscale"
+[stack.config]
+server = "TrueNAS"
+repo = "bhaaksema/homelab"
+file_paths = ["tailscale/compose.yaml"]
+extra_args = ["--remove-orphans"]
+environment = "TS_AUTHKEY = [[TS_AUTHKEY]]"
 
 ##
 
