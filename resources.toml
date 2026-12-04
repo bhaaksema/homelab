@@ -12,14 +12,13 @@ name = "homelab"
 server = "TrueNAS"
 auto_update = true
 repo = "bhaaksema/homelab"
-run_directory = "apps"
 file_paths = [
-  "tailscale.yaml",
-  "traefik.yaml",
-  "jellyfin.yaml",
-  "servarr.yaml",
-  "filebrowser.yaml",
-  "openspeedtest.yaml",
+  "tailscale/compose.yaml",
+  "traefik/compose.yaml",
+  "jellyfin/compose.yaml",
+  "servarr/compose.yaml",
+  "filebrowser/compose.yaml",
+  "openspeedtest/compose.yaml",
 ]
 extra_args = ["--remove-orphans"]
 environment = """
