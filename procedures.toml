@@ -1,6 +1,7 @@
 [[procedure]]
 name = "Global Auto Deploy"
-config.schedule = "Every day at 02:00"
+config.schedule_format = "Cron"
+config.schedule = "0 */5 * * * *"
 
 [[procedure.config.stage]]
 name = "Stage 1"
