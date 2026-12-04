@@ -1,6 +1,6 @@
 services:
   filebrowser:
-    image: filebrowser/filebrowser
+    image: filebrowser/filebrowser:v2.63.23
     user: 568:568
     volumes:
       - /mnt/flux/apps/filebrowser/database:/database

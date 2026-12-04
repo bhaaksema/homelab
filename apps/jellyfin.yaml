@@ -1,6 +1,6 @@
 services:
   jellyfin:
-    image: lscr.io/linuxserver/jellyfin
+    image: lscr.io/linuxserver/jellyfin:version-12.4ubu2604
     environment:
       - PUID=568
       - PGID=568
