@@ -38,7 +38,7 @@ services:
     volumes:
       - /mnt/flux/apps/profilarr:/config
     restart: unless-stopped
-  qbittorrent:
+  torrent:
     image: lscr.io/linuxserver/qbittorrent:5.3.1
     environment:
       - PUID=568
@@ -52,6 +52,5 @@ services:
       - 51413:51413
       - 51413:51413/udp
     labels:
-      - traefik.http.routers.qbittorrent.rule=Host(`torrent.${DOMAIN}`)
-      - traefik.http.services.qbittorrent.loadbalancer.server.port=8080
+      - traefik.http.services.torrent.loadbalancer.server.port=8080
     restart: unless-stopped

@@ -1,5 +1,5 @@
 services:
-  filebrowser:
+  files:
     image: filebrowser/filebrowser:v2.63.23
     user: 568:568
     volumes:
@@ -7,6 +7,4 @@ services:
       - /mnt/flux/apps/filebrowser/config:/config
       - /mnt/flux:/srv/flux
       - /mnt/tank:/srv/tank
-    labels:
-      - traefik.http.routers.filebrowser.rule=Host(`files.${DOMAIN}`)
     restart: unless-stopped

@@ -1,6 +1,4 @@
 services:
-  openspeedtest:
+  speedtest:
     image: openspeedtest/latest:v2.0.9
-    labels:
-      - traefik.http.routers.openspeedtest.rule=Host(`speed.${DOMAIN}`)
     restart: unless-stopped
