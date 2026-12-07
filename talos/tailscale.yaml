@@ -1,0 +1,12 @@
+apiVersion: v1alpha1
+kind: ExtensionServiceConfig
+name: tailscale
+environment:
+  - TS_HOSTNAME=raspi
+  - TS_ROUTES=10.0.0.0/8,192.168.0.0/16
+  - TS_EXTRA_ARGS=--advertise-exit-node
+---
+apiVersion: v1alpha1
+kind: SysctlConfig
+params:
+  net.ipv6.conf.all.forwarding: 1
