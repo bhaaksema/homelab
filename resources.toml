@@ -43,7 +43,6 @@ server = "TrueNAS"
 repo = "bhaaksema/homelab"
 file_paths = ["tailscale/compose.yaml"]
 extra_args = ["--remove-orphans"]
-environment = "TS_AUTHKEY = [[TS_AUTHKEY]]"
 
 ##
 
