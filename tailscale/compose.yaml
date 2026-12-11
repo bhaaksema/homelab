@@ -2,6 +2,7 @@ services:
   tailscale:
     image: tailscale/tailscale:v1.104.7
     environment:
+      - TS_DEST_IP=${TS_DEST_IP}
       - TS_HOSTNAME=komodo
       - TS_ROUTES=10.0.0.0/8,192.168.0.0/16
       - TS_STATE_DIR=/var/lib/tailscale
