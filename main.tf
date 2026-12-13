@@ -38,3 +38,14 @@ resource "talos_machine" "controlplane" {
   image                 = data.talos_image_factory_urls.raspi.urls.installer
   drain_on_upgrade      = false
 }
+
+data "talos_client_configuration" "this" {
+  cluster_name         = var.cluster_name
+  client_configuration = talos_machine_secrets.this.client_configuration
+  endpoints            = [var.hostname]
+}
+
+resource "talos_cluster_kubeconfig" "this" {
+  client_configuration = talos_machine_secrets.this.client_configuration
+  node                 = var.hostname
+}
