@@ -3,7 +3,7 @@ kind: ExtensionServiceConfig
 name: tailscale
 environment:
   - TS_ROUTES=10.0.0.0/8,192.168.0.0/16
-  - TS_EXTRA_ARGS=--advertise-exit-node
+  - TS_EXTRA_ARGS=--reset --advertise-exit-node
 ---
 apiVersion: v1alpha1
 kind: SysctlConfig
