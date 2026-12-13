@@ -11,6 +11,7 @@ name = "homelab"
 [stack.config]
 server = "TrueNAS"
 repo = "bhaaksema/homelab"
+run_directory = "apps"
 file_paths = [
   "traefik/compose.yaml",
   "servarr/compose.yaml",
@@ -30,6 +31,7 @@ name = "jellyfin"
 [stack.config]
 server = "TrueNAS"
 repo = "bhaaksema/homelab"
+run_directory = "apps"
 file_paths = ["jellyfin/compose.yaml"]
 extra_args = ["--remove-orphans"]
 environment = "DOMAIN = [[DOMAIN]]"
@@ -41,6 +43,7 @@ name = "tailscale"
 [stack.config]
 server = "TrueNAS"
 repo = "bhaaksema/homelab"
+run_directory = "apps"
 file_paths = ["tailscale/compose.yaml"]
 extra_args = ["--remove-orphans"]
 environment = "TS_DEST_IP = [[TS_DEST_IP]]"
