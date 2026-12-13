@@ -1,14 +1,15 @@
+variable "talos_version" {
+  type = string
+}
+
 variable "cluster_name" {
-  description = "A name for the Talos cluster"
-  type        = string
+  type = string
 }
 
 variable "cluster_endpoint" {
-  description = "The endpoint for the Talos cluster"
-  type        = string
+  type = string
 }
 
-variable "controlplane" {
-  description = "The address for the Talos controlplane"
-  type        = string
+variable "hostname" {
+  type = string
 }
