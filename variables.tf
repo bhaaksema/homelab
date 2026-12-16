@@ -1,4 +1,4 @@
-variable "talos_version" {
+variable "cluster_endpoint" {
   type = string
 }
 
@@ -6,10 +6,10 @@ variable "cluster_name" {
   type = string
 }
 
-variable "cluster_endpoint" {
+variable "hostname" {
   type = string
 }
 
-variable "hostname" {
+variable "talos_version" {
   type = string
 }
