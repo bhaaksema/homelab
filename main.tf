@@ -28,6 +28,7 @@ data "talos_machine_configuration" "controlplane" {
   kubernetes_version = var.kubernetes_version
   config_patches = [
     templatefile("patches/hostname.yaml.tmpl", { hostname = var.hostname }),
+    file("patches/scheduling.yaml"),
     file("patches/tailscale.yaml"),
   ]
 }
