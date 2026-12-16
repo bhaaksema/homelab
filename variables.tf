@@ -10,6 +10,10 @@ variable "hostname" {
   type = string
 }
 
+variable "kubernetes_version" {
+  type = string
+}
+
 variable "talos_version" {
   type = string
 }
