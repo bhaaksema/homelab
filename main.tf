@@ -1,22 +1,12 @@
 resource "talos_machine_secrets" "this" {}
 
-resource "talos_image_factory_schematic" "raspi" {
-  schematic = yamlencode({
-    overlay = {
-      image = "siderolabs/sbc-raspberrypi"
-      name  = "rpi_generic"
-    }
-    customization = {
-      systemExtensions = {
-        officialExtensions = ["siderolabs/tailscale"]
-      }
-    }
-  })
+resource "talos_image_factory_schematic" "rpi" {
+  schematic = file("schematics/rpi.yaml")
 }
 
-data "talos_image_factory_urls" "raspi" {
+data "talos_image_factory_urls" "rpi" {
   talos_version = var.talos_version
-  schematic_id  = talos_image_factory_schematic.raspi.id
+  schematic_id  = talos_image_factory_schematic.rpi.id
   sbc           = "rpi_generic"
 }
 
@@ -37,7 +27,7 @@ resource "talos_machine" "controlplane" {
   node                  = var.hostname
   client_configuration  = talos_machine_secrets.this.client_configuration
   machine_configuration = data.talos_machine_configuration.controlplane.machine_configuration
-  image                 = data.talos_image_factory_urls.raspi.urls.installer
+  image                 = data.talos_image_factory_urls.rpi.urls.installer
 
   drain_on_upgrade                = false
   ignore_kubernetes_upgrade_drift = true
