@@ -1,3 +1,14 @@
+cluster:
+  etcd:
+    advertisedSubnets:
+      - 100.64.0.0/10
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+  validSubnets:
+    - 100.64.0.0/10
+---
 apiVersion: v1alpha1
 kind: ExtensionServiceConfig
 name: tailscale
