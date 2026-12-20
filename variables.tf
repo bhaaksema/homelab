@@ -9,3 +9,8 @@ variable "cluster_name" {
 variable "hostname" {
   type = string
 }
+
+variable "state_passphrase" {
+  type      = string
+  sensitive = true
+}
