@@ -1,7 +1,7 @@
 terraform {
   encryption {
     key_provider "pbkdf2" "main" {
-      passphrase = var.state_passphrase
+      passphrase = var.passphrase
     }
 
     method "aes_gcm" "main" {

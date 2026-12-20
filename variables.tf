@@ -10,7 +10,7 @@ variable "hostname" {
   type = string
 }
 
-variable "state_passphrase" {
+variable "passphrase" {
   type      = string
   sensitive = true
 }

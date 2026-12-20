@@ -1,4 +1,4 @@
-resource "talos_machine_secrets" "this" {}
+resource "talos_machine_secrets" "main" {}
 
 resource "talos_image_factory_schematic" "rpi" {
   schematic = file("schematics/rpi.yaml")
@@ -14,7 +14,7 @@ data "talos_machine_configuration" "controlplane" {
   cluster_name       = var.cluster_name
   cluster_endpoint   = var.cluster_endpoint
   machine_type       = "controlplane"
-  machine_secrets    = talos_machine_secrets.this.machine_secrets
+  machine_secrets    = talos_machine_secrets.main.machine_secrets
   kubernetes_version = "v1.37.0"
   config_patches = [
     templatefile("patches/hostname.yaml.tmpl", { hostname = var.hostname }),
@@ -26,7 +26,7 @@ data "talos_machine_configuration" "controlplane" {
 
 resource "talos_machine" "controlplane" {
   node                  = var.hostname
-  client_configuration  = talos_machine_secrets.this.client_configuration
+  client_configuration  = talos_machine_secrets.main.client_configuration
   machine_configuration = data.talos_machine_configuration.controlplane.machine_configuration
   image                 = data.talos_image_factory_urls.rpi.urls.installer
 
@@ -38,22 +38,22 @@ data "dns_a_record_set" "node" {
   host = var.hostname
 }
 
-resource "talos_cluster" "this" {
+resource "talos_cluster" "main" {
   node                 = one(data.dns_a_record_set.node.addrs)
   endpoint             = talos_machine.controlplane.endpoint
-  client_configuration = talos_machine_secrets.this.client_configuration
+  client_configuration = talos_machine_secrets.main.client_configuration
   kubernetes_version   = data.talos_machine_configuration.controlplane.kubernetes_version
 }
 
-data "talos_client_configuration" "this" {
+data "talos_client_configuration" "main" {
   cluster_name         = var.cluster_name
-  client_configuration = talos_machine_secrets.this.client_configuration
+  client_configuration = talos_machine_secrets.main.client_configuration
   nodes                = [talos_machine.controlplane.node]
   endpoints            = [talos_machine.controlplane.endpoint]
 }
 
-resource "talos_cluster_kubeconfig" "this" {
-  client_configuration = talos_machine_secrets.this.client_configuration
-  node                 = talos_cluster.this.node
-  endpoint             = talos_cluster.this.endpoint
+resource "talos_cluster_kubeconfig" "main" {
+  client_configuration = talos_machine_secrets.main.client_configuration
+  node                 = talos_cluster.main.node
+  endpoint             = talos_cluster.main.endpoint
 }
