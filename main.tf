@@ -22,6 +22,7 @@ data "talos_machine_configuration" "controlplane" {
   kubernetes_version = "v1.37.0"
   config_patches = [
     templatefile("patches/hostname.yaml.tmpl", { hostname = local.node }),
+    file("patches/flux.yaml"),
     file("patches/openspeedtest.yaml"),
     file("patches/scheduling.yaml"),
     file("patches/tailscale.yaml"),

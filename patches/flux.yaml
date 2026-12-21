@@ -1,0 +1,37 @@
+apiVersion: v1alpha1
+kind: KubeExternalManifestConfig
+name: flux-operator
+url: https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v0.65.0/install.yaml
+---
+apiVersion: v1alpha1
+kind: KubeInlineManifestConfig
+name: flux-instance
+manifest: |
+  apiVersion: fluxcd.controlplane.io/v1
+  kind: FluxInstance
+  metadata:
+    name: flux
+    namespace: flux-system
+  spec:
+    distribution:
+      version: "2.x"
+      registry: ghcr.io/fluxcd
+---
+apiVersion: v1alpha1
+kind: KubeInlineManifestConfig
+name: flux-web
+manifest: |
+  apiVersion: v1
+  kind: Service
+  metadata:
+    name: flux-web
+    namespace: flux-system
+  spec:
+    type: NodePort
+    selector:
+      app.kubernetes.io/name: flux-operator
+    ports:
+      - name: http-web
+        port: 9080
+        targetPort: http-web
+        nodePort: 30980
