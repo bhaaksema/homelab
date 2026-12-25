@@ -1,0 +1,30 @@
+name: 'OpenTofu'
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tofu:
+    name: 'OpenTofu'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Setup OpenTofu
+      uses: opentofu/setup-opentofu@v2
+
+    - name: OpenTofu Format
+      run: tofu fmt -check
+
+    - name: OpenTofu Init
+      run: tofu init -backend=false -input=false
+
+    - name: OpenTofu Validate
+      run: tofu validate
