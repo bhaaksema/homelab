@@ -20,6 +20,13 @@ updates:
     cooldown:
       default-days: 7
 
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "dependencies"
+    cooldown:
+      default-days: 7
+
   - package-ecosystem: "opentofu"
     directory: "/"
     patterns: ["*"]
