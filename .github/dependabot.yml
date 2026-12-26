@@ -7,7 +7,7 @@ multi-ecosystem-groups:
 
 updates:
   - package-ecosystem: "docker"
-    directory: "/patches"
+    directory: "/dev/patches"
     patterns: ["*"]
     multi-ecosystem-group: "dependencies"
     cooldown:
@@ -28,7 +28,7 @@ updates:
       default-days: 7
 
   - package-ecosystem: "opentofu"
-    directory: "/"
+    directory: "/dev"
     patterns: ["*"]
     multi-ecosystem-group: "dependencies"
     cooldown:
