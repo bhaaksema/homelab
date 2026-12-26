@@ -23,4 +23,4 @@ executions = [
 name = "Resources"
 [resource_sync.config]
 repo = "bhaaksema/homelab"
-resource_path = ["resources.toml"]
+resource_path = ["prod/resources.toml"]
