@@ -4,6 +4,7 @@ metadata:
   name: prowlarr
   namespace: default
 spec:
+  interval: 5m
   chart:
     spec:
       chart: ./dev/charts/app
