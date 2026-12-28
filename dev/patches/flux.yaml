@@ -37,3 +37,4 @@ manifest: |
       app.kubernetes.io/name: flux-operator
     ports:
       - port: 9080
+        nodePort: 30080

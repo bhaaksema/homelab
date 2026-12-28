@@ -33,4 +33,7 @@ services:
       - traefik.http.routers.komodo.rule=Host(`komodo.${DOMAIN}`)
       - traefik.http.routers.komodo.service=komodo
       - traefik.http.services.komodo.loadbalancer.server.url=http://host.docker.internal:9120
+      - traefik.http.routers.flux.rule=Host(`flux.${DOMAIN}`)
+      - traefik.http.routers.flux.service=flux
+      - traefik.http.services.flux.loadbalancer.server.url=http://rpi.${DOMAIN}:30080
     restart: unless-stopped
