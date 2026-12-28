@@ -1,0 +1,17 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: files
+  namespace: default
+spec:
+  chart:
+    spec:
+      chart: ./dev/charts/app
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+  values:
+    image: filebrowser/filebrowser:v2.63.23
+    port: 80

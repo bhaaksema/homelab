@@ -16,6 +16,11 @@ manifest: |
     distribution:
       version: "2.x"
       registry: ghcr.io/fluxcd
+    sync:
+      kind: GitRepository
+      url: https://github.com/bhaaksema/homelab.git
+      ref: refs/heads/main
+      path: dev/apps
 ---
 apiVersion: v1alpha1
 kind: KubeInlineManifestConfig
@@ -31,7 +36,4 @@ manifest: |
     selector:
       app.kubernetes.io/name: flux-operator
     ports:
-      - name: http-web
-        port: 9080
-        targetPort: http-web
-        nodePort: 30980
+      - port: 9080
