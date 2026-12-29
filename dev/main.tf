@@ -1,5 +1,5 @@
 locals {
-  node = "rpi.${var.cluster_name}.ts.net"
+  node = "rpi.${var.cluster_name}"
 }
 
 data "dns_a_record_set" "node" {

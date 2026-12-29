@@ -1,22 +1,7 @@
-cluster:
-  etcd:
-    advertisedSubnets:
-      - 100.64.0.0/10
----
-apiVersion: v1alpha1
-kind: KubeNodeConfig
-nodeIP:
-  validSubnets:
-    - 100.64.0.0/10
----
 apiVersion: v1alpha1
 kind: ExtensionServiceConfig
 name: tailscale
 environment:
   - TS_ROUTES=10.0.0.0/8,192.168.0.0/16
   - TS_EXTRA_ARGS=--reset --advertise-exit-node
----
-apiVersion: v1alpha1
-kind: SysctlConfig
-params:
-  net.ipv6.conf.all.forwarding: 1
+  - TS_TAILSCALED_EXTRA_ARGS=--tun=userspace-networking
