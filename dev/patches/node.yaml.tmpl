@@ -1,4 +1,9 @@
 apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: ${hostname}
+---
+apiVersion: v1alpha1
 kind: KubeNodeConfig
 taints:
   node-role.kubernetes.io/control-plane:
