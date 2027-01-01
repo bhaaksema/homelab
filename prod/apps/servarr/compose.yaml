@@ -10,7 +10,7 @@ services:
       - /mnt/tank/media:/media
     restart: unless-stopped
   sonarr:
-    image: lscr.io/linuxserver/sonarr:develop-version-5.0.0.3190
+    image: lscr.io/linuxserver/sonarr:develop-version-5.0.0.3250
     environment:
       - PUID=568
       - PGID=568

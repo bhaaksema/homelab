@@ -14,5 +14,5 @@ spec:
         name: flux-system
         namespace: flux-system
   values:
-    image: lscr.io/linuxserver/sonarr:develop-version-5.0.0.3190
+    image: lscr.io/linuxserver/sonarr:develop-version-5.0.0.3250
     port: 8989
