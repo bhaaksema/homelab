@@ -1,6 +1,7 @@
 services:
   traefik:
     image: traefik:v3.8.3
+    network_mode: host
     command:
       - --entrypoints.web.address=:80
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
@@ -16,13 +17,8 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/flux/apps/traefik:/letsencrypt
-    ports:
-      - 80:80
-      - 443:443
     security_opt:
       - no-new-privileges:true
-    extra_hosts:
-      - host.docker.internal=host-gateway
     labels:
       - traefik.http.routers.apex.rule=Host(`${DOMAIN}`)
       - traefik.http.routers.apex.middlewares=apex
@@ -31,10 +27,10 @@ services:
       - traefik.http.middlewares.apex.redirectregex.replacement=https://truenas.${DOMAIN}$${1}
       - traefik.http.routers.truenas.rule=Host(`truenas.${DOMAIN}`)
       - traefik.http.routers.truenas.service=truenas
-      - traefik.http.services.truenas.loadbalancer.server.url=http://host.docker.internal:81
+      - traefik.http.services.truenas.loadbalancer.server.url=http://localhost:81
       - traefik.http.routers.komodo.rule=Host(`komodo.${DOMAIN}`)
       - traefik.http.routers.komodo.service=komodo
-      - traefik.http.services.komodo.loadbalancer.server.url=http://host.docker.internal:9120
+      - traefik.http.services.komodo.loadbalancer.server.url=http://localhost:9120
       - traefik.http.routers.flux.rule=Host(`flux.${DOMAIN}`)
       - traefik.http.routers.flux.service=flux
       - traefik.http.services.flux.loadbalancer.server.url=http://rpi.${DOMAIN}:30080
