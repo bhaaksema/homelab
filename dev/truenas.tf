@@ -97,3 +97,18 @@ resource "truenas_app" "profilarr" {
     truenas_docker_config.main,
   ]
 }
+
+resource "truenas_app" "speedtest" {
+  name        = "speedtest"
+  catalog_app = "open-speed-test"
+  train       = "community"
+
+  values = jsonencode({
+    network = { http_port = { port_number = 3000 } }
+  })
+
+  depends_on = [
+    truenas_system_general.main,
+    truenas_docker_config.main,
+  ]
+}
