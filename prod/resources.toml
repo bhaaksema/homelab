@@ -15,7 +15,6 @@ run_directory = "prod/apps"
 file_paths = [
   "traefik/compose.yaml",
   "servarr/compose.yaml",
-  "filebrowser/compose.yaml",
   "openspeedtest/compose.yaml",
 ]
 extra_args = ["--remove-orphans"]
@@ -23,6 +22,17 @@ environment = """
 CF_DNS_API_TOKEN = [[CF_API_TOKEN]]
 DOMAIN = [[DOMAIN]]
 """
+
+##
+
+[[stack]]
+name = "files"
+[stack.config]
+server = "TrueNAS"
+repo = "bhaaksema/homelab"
+run_directory = "prod/apps"
+file_paths = ["filebrowser/compose.yaml"]
+extra_args = ["--remove-orphans"]
 
 ##
 
