@@ -32,7 +32,8 @@ terraform {
 }
 
 provider "truenas" {
-  endpoint = "wss://truenas.${var.cluster_name}/api/current"
+  endpoint = "wss://truenas.${var.cluster_name}:444/api/current"
   api_key  = var.tn_api_key
   username = "truenas_admin"
+  insecure = true
 }

@@ -1,5 +1,7 @@
 resource "truenas_system_general" "main" {
-  timezone = "Europe/Amsterdam"
+  ui_port      = 81
+  ui_httpsport = 444
+  timezone     = "Europe/Amsterdam"
 }
 
 resource "truenas_docker_config" "main" {
