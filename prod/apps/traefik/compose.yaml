@@ -30,6 +30,7 @@ services:
       - traefik.http.services.truenas.loadbalancer.server.url=http://localhost:81
       - traefik.http.routers.komodo.rule=Host(`komodo.${DOMAIN}`)
       - traefik.http.routers.komodo.service=komodo
+      - traefik.http.routers.komodo.priority=100
       - traefik.http.services.komodo.loadbalancer.server.url=http://localhost:9120
       - traefik.http.routers.flux.rule=Host(`flux.${DOMAIN}`)
       - traefik.http.routers.flux.service=flux
