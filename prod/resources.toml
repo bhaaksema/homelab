@@ -56,17 +56,6 @@ environment = "TS_DEST_IP = [[TS_DEST_IP]]"
 
 ##
 
-[[stack]]
-name = "torrent"
-[stack.config]
-server = "TrueNAS"
-repo = "bhaaksema/homelab"
-run_directory = "prod/apps"
-file_paths = ["qbittorrent/compose.yaml"]
-extra_args = ["--remove-orphans"]
-
-##
-
 [[resource_sync]]
 name = "Procedures"
 [resource_sync.config]

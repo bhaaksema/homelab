@@ -21,6 +21,7 @@ locals {
     prowlarr = {}
     radarr   = { media = true }
     sonarr   = { media = true }
+    torrent  = { catalog_app = "qbittorrent", media = true }
   }
 }
 
