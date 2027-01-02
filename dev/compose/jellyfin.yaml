@@ -5,7 +5,7 @@ services:
       - PUID=568
       - PGID=568
       - TZ=Europe/Amsterdam
-      - JELLYFIN_PublishedServerUrl=https://jellyfin.${DOMAIN}
+      - JELLYFIN_PublishedServerUrl=https://jellyfin.${domain}
     volumes:
       - /mnt/flux/apps/jellyfin:/config
       - /mnt/tank/media:/media

@@ -6,18 +6,6 @@ enabled = true
 
 ##
 
-[[stack]]
-name = "jellyfin"
-[stack.config]
-server = "TrueNAS"
-repo = "bhaaksema/homelab"
-run_directory = "prod/apps"
-file_paths = ["jellyfin/compose.yaml"]
-extra_args = ["--remove-orphans"]
-environment = "DOMAIN = [[DOMAIN]]"
-
-##
-
 [[resource_sync]]
 name = "Procedures"
 [resource_sync.config]

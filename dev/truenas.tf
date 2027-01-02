@@ -129,3 +129,17 @@ resource "truenas_app" "traefik" {
     truenas_docker_config.main,
   ]
 }
+
+resource "truenas_app" "jellyfin" {
+  name       = "jellyfin"
+  custom_app = true
+
+  custom_compose_config_string = templatefile("compose/jellyfin.yaml", {
+    domain = var.cluster_name
+  })
+
+  depends_on = [
+    truenas_system_general.main,
+    truenas_docker_config.main,
+  ]
+}
