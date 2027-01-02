@@ -7,21 +7,6 @@ enabled = true
 ##
 
 [[stack]]
-name = "homelab"
-[stack.config]
-server = "TrueNAS"
-repo = "bhaaksema/homelab"
-run_directory = "prod/apps"
-file_paths = ["traefik/compose.yaml"]
-extra_args = ["--remove-orphans"]
-environment = """
-CF_DNS_API_TOKEN = [[CF_API_TOKEN]]
-DOMAIN = [[DOMAIN]]
-"""
-
-##
-
-[[stack]]
 name = "jellyfin"
 [stack.config]
 server = "TrueNAS"

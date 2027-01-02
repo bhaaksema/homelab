@@ -7,32 +7,32 @@ services:
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
       - --entrypoints.websecure.address=:443
       - --entrypoints.websecure.http.tls.certresolver=cloudflare
-      - --entrypoints.websecure.http.tls.domains[0].main=${DOMAIN}
-      - --entrypoints.websecure.http.tls.domains[0].sans=*.${DOMAIN}
+      - --entrypoints.websecure.http.tls.domains[0].main=${domain}
+      - --entrypoints.websecure.http.tls.domains[0].sans=*.${domain}
       - --certificatesresolvers.cloudflare.acme.storage=/letsencrypt/acme.json
       - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
-      - --providers.docker.defaultrule=Host(`{{ trimPrefix "ix-" (index .Labels "com.docker.compose.project") }}.${DOMAIN}`)
+      - --providers.docker.defaultrule=Host(`{{ trimPrefix "ix-" (index .Labels "com.docker.compose.project") }}.${domain}`)
     environment:
-      - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
+      - CF_DNS_API_TOKEN=${cf_api_token}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/flux/apps/traefik:/letsencrypt
     security_opt:
       - no-new-privileges:true
     labels:
-      - traefik.http.routers.apex.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.apex.rule=Host(`${domain}`)
       - traefik.http.routers.apex.middlewares=apex
       - traefik.http.routers.apex.service=noop@internal
       - traefik.http.middlewares.apex.redirectregex.regex=^https://[^/]+(.*)
-      - traefik.http.middlewares.apex.redirectregex.replacement=https://truenas.${DOMAIN}$${1}
-      - traefik.http.routers.truenas.rule=Host(`truenas.${DOMAIN}`)
+      - traefik.http.middlewares.apex.redirectregex.replacement=https://truenas.${domain}$$${1}
+      - traefik.http.routers.truenas.rule=Host(`truenas.${domain}`)
       - traefik.http.routers.truenas.service=truenas
       - traefik.http.services.truenas.loadbalancer.server.url=http://localhost:81
-      - traefik.http.routers.komodo.rule=Host(`komodo.${DOMAIN}`)
+      - traefik.http.routers.komodo.rule=Host(`komodo.${domain}`)
       - traefik.http.routers.komodo.service=komodo
       - traefik.http.routers.komodo.priority=100
       - traefik.http.services.komodo.loadbalancer.server.url=http://localhost:9120
-      - traefik.http.routers.flux.rule=Host(`flux.${DOMAIN}`)
+      - traefik.http.routers.flux.rule=Host(`flux.${domain}`)
       - traefik.http.routers.flux.service=flux
-      - traefik.http.services.flux.loadbalancer.server.url=http://rpi.${DOMAIN}:30080
+      - traefik.http.services.flux.loadbalancer.server.url=http://rpi.${domain}:30080
     restart: unless-stopped

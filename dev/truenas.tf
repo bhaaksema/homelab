@@ -112,3 +112,18 @@ resource "truenas_app" "speedtest" {
     truenas_docker_config.main,
   ]
 }
+
+resource "truenas_app" "traefik" {
+  name       = "traefik"
+  custom_app = true
+
+  custom_compose_config_string = templatefile("compose/traefik.yaml", {
+    domain       = var.cluster_name
+    cf_api_token = var.cf_api_token
+  })
+
+  depends_on = [
+    truenas_system_general.main,
+    truenas_docker_config.main,
+  ]
+}
