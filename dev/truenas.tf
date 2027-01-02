@@ -10,6 +10,7 @@ resource "truenas_app" "community" {
   for_each = {
     prowlarr = { media = false }
     radarr   = { media = true }
+    sonarr   = { media = true }
   }
 
   name        = each.key
