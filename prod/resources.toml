@@ -44,18 +44,6 @@ environment = "DOMAIN = [[DOMAIN]]"
 
 ##
 
-[[stack]]
-name = "tailscale"
-[stack.config]
-server = "TrueNAS"
-repo = "bhaaksema/homelab"
-run_directory = "prod/apps"
-file_paths = ["tailscale/compose.yaml"]
-extra_args = ["--remove-orphans"]
-environment = "TS_DEST_IP = [[TS_DEST_IP]]"
-
-##
-
 [[resource_sync]]
 name = "Procedures"
 [resource_sync.config]
