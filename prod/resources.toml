@@ -15,7 +15,6 @@ run_directory = "prod/apps"
 file_paths = [
   "traefik/compose.yaml",
   "servarr/compose.yaml",
-  "openspeedtest/compose.yaml",
 ]
 extra_args = ["--remove-orphans"]
 environment = """
