@@ -4,7 +4,8 @@ variable "cf_api_token" {
 }
 
 variable "cluster_name" {
-  type = string
+  type      = string
+  sensitive = true
 }
 
 variable "passphrase" {
