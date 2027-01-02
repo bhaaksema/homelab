@@ -7,7 +7,7 @@ multi-ecosystem-groups:
 
 updates:
   - package-ecosystem: "docker"
-    directories: ["/apps", "/patches"]
+    directory: "/patches"
     patterns: ["*"]
     multi-ecosystem-group: "dependencies"
     cooldown:

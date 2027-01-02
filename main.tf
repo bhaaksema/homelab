@@ -16,7 +16,6 @@ data "talos_machine_configuration" "controlplane" {
 
   config_patches = [
     templatefile("patches/node.yaml.tmpl", { hostname = local.node }),
-    file("patches/flux.yaml"),
     file("patches/openspeedtest.yaml"),
     file("patches/tailscale.yaml"),
   ]

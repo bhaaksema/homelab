@@ -28,7 +28,4 @@ services:
       - traefik.http.routers.truenas.rule=Host(`truenas.${domain}`)
       - traefik.http.routers.truenas.service=truenas
       - traefik.http.services.truenas.loadbalancer.server.url=http://localhost:81
-      - traefik.http.routers.flux.rule=Host(`flux.${domain}`)
-      - traefik.http.routers.flux.service=flux
-      - traefik.http.services.flux.loadbalancer.server.url=http://rpi.${domain}:30080
     restart: unless-stopped
