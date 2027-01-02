@@ -8,16 +8,6 @@ resource "truenas_docker_config" "main" {
 
 locals {
   apps = {
-    profilarr = {
-      values = {
-        profilarr = {
-          additional_envs = [{
-            name  = "ORIGIN"
-            value = "https://profilarr.${var.cluster_name}"
-          }]
-        }
-      }
-    }
     prowlarr = {}
     radarr   = { media = true }
     sonarr   = { media = true }
@@ -30,7 +20,6 @@ resource "truenas_app" "community" {
     for name, app in local.apps : name => merge({
       catalog_app = name
       media       = false
-      values      = {}
     }, app)
   }
 
@@ -38,7 +27,7 @@ resource "truenas_app" "community" {
   catalog_app = each.value.catalog_app
   train       = "community"
 
-  values = jsonencode(merge(each.value.values, {
+  values = jsonencode({
     storage = {
       config = {
         type             = "host_path"
@@ -50,7 +39,34 @@ resource "truenas_app" "community" {
         host_path_config = { path = "/mnt/tank/media" }
       }] : []
     }
-  }))
+  })
+
+  depends_on = [
+    truenas_system_general.main,
+    truenas_docker_config.main,
+  ]
+}
+
+resource "truenas_app" "profilarr" {
+  name        = "profilarr"
+  catalog_app = "profilarr"
+  train       = "community"
+
+  values = jsonencode({
+    network = { web_port = { port_number = 6868 } }
+    profilarr = {
+      additional_envs = [{
+        name  = "ORIGIN"
+        value = "https://profilarr.${var.cluster_name}"
+      }]
+    }
+    storage = {
+      config = {
+        type             = "host_path"
+        host_path_config = { path = "/mnt/flux/apps/profilarr" }
+      }
+    }
+  })
 
   depends_on = [
     truenas_system_general.main,
