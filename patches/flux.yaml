@@ -20,7 +20,7 @@ manifest: |
       kind: GitRepository
       url: https://github.com/bhaaksema/homelab.git
       ref: refs/heads/main
-      path: dev/apps
+      path: apps
 ---
 apiVersion: v1alpha1
 kind: KubeInlineManifestConfig

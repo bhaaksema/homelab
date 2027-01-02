@@ -1,18 +1,18 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: sonarr
+  name: files
   namespace: default
 spec:
   interval: 5m
   chart:
     spec:
-      chart: ./dev/charts/app
+      chart: ./charts/app
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: flux-system
         namespace: flux-system
   values:
-    image: lscr.io/linuxserver/sonarr:develop-version-5.0.0.3250
-    port: 8989
+    image: filebrowser/filebrowser:v2.63.23
+    port: 80

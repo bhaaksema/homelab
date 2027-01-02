@@ -1,18 +1,18 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: files
+  name: prowlarr
   namespace: default
 spec:
   interval: 5m
   chart:
     spec:
-      chart: ./dev/charts/app
+      chart: ./charts/app
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: flux-system
         namespace: flux-system
   values:
-    image: filebrowser/filebrowser:v2.63.23
-    port: 80
+    image: lscr.io/linuxserver/prowlarr:3.2.1
+    port: 9696
