@@ -22,17 +22,6 @@ DOMAIN = [[DOMAIN]]
 ##
 
 [[stack]]
-name = "files"
-[stack.config]
-server = "TrueNAS"
-repo = "bhaaksema/homelab"
-run_directory = "prod/apps"
-file_paths = ["filebrowser/compose.yaml"]
-extra_args = ["--remove-orphans"]
-
-##
-
-[[stack]]
 name = "jellyfin"
 [stack.config]
 server = "TrueNAS"
